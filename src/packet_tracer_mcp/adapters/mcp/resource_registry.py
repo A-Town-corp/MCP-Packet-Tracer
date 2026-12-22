@@ -6,7 +6,7 @@ Defines static resources that the LLM can query.
 
 from __future__ import annotations
 import json
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from ...infrastructure.catalog.devices import ALL_MODELS
 from ...infrastructure.catalog.cables import CABLE_TYPES
@@ -15,7 +15,7 @@ from ...infrastructure.catalog.templates import list_templates
 from ...shared.constants import CAPABILITIES
 
 
-def register_resources(mcp: FastMCP) -> None:
+def register_resources(mcp: MCPServer) -> None:
     """Register all resources on the MCP server."""
 
     @mcp.resource("pt://catalog/devices")

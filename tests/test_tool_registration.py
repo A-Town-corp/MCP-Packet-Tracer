@@ -8,8 +8,11 @@ rename or accidental removal is caught.
 from __future__ import annotations
 
 import asyncio
+import json
+import subprocess
+import sys
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from packet_tracer_mcp.adapters.mcp import tool_registry
 
 
@@ -44,9 +47,38 @@ EXPECTED = {
 
 
 def _registered_names() -> set[str]:
-    m = FastMCP("test")
+    m = MCPServer("test")
     tool_registry.register_tools(m)
     return {t.name for t in asyncio.run(m.list_tools())}
+
+
+def test_stdio_protocol_discovery():
+    """Exercise the packaged entry point without opening Packet Tracer."""
+    request = {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "server/discover",
+        "params": {
+            "_meta": {
+                "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+                "io.modelcontextprotocol/clientCapabilities": {},
+            }
+        },
+    }
+    process = subprocess.run(
+        [sys.executable, "-m", "packet_tracer_mcp", "--stdio"],
+        input=json.dumps(request) + "\n",
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=True,
+    )
+    response = json.loads(process.stdout)
+    assert response["id"] == request["id"]
+    result = response["result"]
+    assert "2026-07-28" in result["supportedVersions"]
+    assert "tools" in result["capabilities"]
+    assert "resources" in result["capabilities"]
 
 
 def test_all_expected_tools_registered():

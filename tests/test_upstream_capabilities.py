@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from urllib.request import Request
 
 import pytest
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from packet_tracer_mcp.adapters.mcp import tool_registry
 from packet_tracer_mcp.shared.constants import CAPABILITIES
@@ -64,16 +64,18 @@ class _FakeBridgeHttp:
 
 
 @pytest.fixture
-def live_tools(monkeypatch: pytest.MonkeyPatch) -> tuple[FastMCP, _FakeBridgeHttp]:
+def live_tools(monkeypatch: pytest.MonkeyPatch) -> tuple[MCPServer, _FakeBridgeHttp]:
     bridge = _FakeBridgeHttp()
     monkeypatch.setattr(tool_registry.urllib.request, "urlopen", bridge.urlopen)
-    mcp = FastMCP("live-capability-test")
+    mcp = MCPServer("live-capability-test")
     tool_registry.register_tools(mcp)
     return mcp, bridge
 
 
-def _call_text(mcp: FastMCP, name: str, arguments: dict[str, object]) -> str:
-    content, _structured = asyncio.run(mcp.call_tool(name, arguments))
+def _call_text(mcp: MCPServer, name: str, arguments: dict[str, object]) -> str:
+    result = asyncio.run(mcp.call_tool(name, arguments))
+    assert not result.is_error
+    content = result.content
     assert len(content) == 1
     return content[0].text
 

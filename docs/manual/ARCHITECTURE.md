@@ -5,7 +5,7 @@
 ```text
 MCP client
   -> packet_tracer_mcp.server:main
-  -> FastMCP tool registered in
+  -> MCPServer tool registered in
      src/packet_tracer_mcp/adapters/mcp/tool_registry.py
   -> loopback HTTP bridge at 127.0.0.1:54321
   -> Packet Tracer QWebEngine polling bootstrap

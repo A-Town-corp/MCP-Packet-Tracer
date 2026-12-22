@@ -16,6 +16,8 @@
 
 ## Done
 
+- [2026-12-22] Migrated to MCPServer 2.4 for stdio discovery. After installing `.[dev]`, `python -m pytest -q` passed all 390 tests on Python 3.11 through 3.14. In-memory HTTP initialization with protocol 2025-11-25 returned 71 tools and five resources. Live Packet Tracer was outside this transport check.
+
 - [2026-09-02] Added RED tests and implemented the 11 adopted live-control tools.
 - [2026-09-02] Updated the public tool catalog and exact registered-tool count from 60 to 71.
 - [2026-09-02] Completed focused tests, the full Python 3.13 suite, JavaScript syntax validation, package builds, wheel notice inspection, and security review.

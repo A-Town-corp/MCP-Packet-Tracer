@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import sys
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from .adapters.mcp.resource_registry import register_resources
 from .adapters.mcp.tool_registry import register_tools
@@ -17,12 +17,9 @@ from .settings import SERVER_NAME, SERVER_INSTRUCTIONS
 
 TRANSPORT_PORT = 39000
 
-mcp = FastMCP(
+mcp = MCPServer(
     SERVER_NAME,
     instructions=SERVER_INSTRUCTIONS,
-    host="127.0.0.1",
-    port=TRANSPORT_PORT,
-    stateless_http=True,
 )
 
 register_tools(mcp)
@@ -38,7 +35,12 @@ def main():
     if "--stdio" in sys.argv:
         mcp.run(transport="stdio")
     else:
-        mcp.run(transport="streamable-http")
+        mcp.run(
+            transport="streamable-http",
+            host="127.0.0.1",
+            port=TRANSPORT_PORT,
+            stateless_http=True,
+        )
 
 
 if __name__ == "__main__":

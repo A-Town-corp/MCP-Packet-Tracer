@@ -10,7 +10,7 @@ import json
 import re
 import time
 import urllib.request
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from ...domain.models.plans import TopologyPlan
 from ...domain.models.requests import TopologyRequest
@@ -229,7 +229,7 @@ def _apply_summary(kind: str, ident: str, router: str, result: dict, dry_run: bo
     return ["Bridge OK but the send was not confirmed."]
 
 
-def register_tools(mcp: FastMCP) -> None:
+def register_tools(mcp: MCPServer) -> None:
     """Register all tools on the MCP server."""
 
     # ------------------------------------------------------------------

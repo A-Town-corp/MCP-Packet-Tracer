@@ -1102,7 +1102,7 @@ src/packet_tracer_mcp/
 |   +-- constants.py               # Defaults, layout values, capabilities
 |   +-- utils.py                   # prefix_to_mask and other helpers
 |
-+-- server.py                      # FastMCP instance, registers tools/resources
++-- server.py                      # MCPServer instance, registers tools/resources
 +-- settings.py                    # Server config (version, host, port)
 +-- __main__.py                    # python -m packet_tracer_mcp entry point
 ```
@@ -1149,14 +1149,14 @@ Main files:
 |-------------|---------|-------|
 | Operating system | Windows / macOS / Linux | Identical behavior on all three |
 | Python | 3.11+ | |
-| Pydantic | 2.0+ | |
-| FastMCP / mcp[cli] | 1.0+ | |
+| Pydantic | 2.13.5+ | |
+| MCPServer / mcp[cli] | >=2.4.0, <3.0.0 | |
 | Cisco Packet Tracer | 8.2+ | For live deploy only (tested on 8.2 and 9.0) |
 | PTBuilder extension | - | Built into PT 8.2+, required for live deploy |
 | `twofish` | - | Optional, only for the `.pkt`/`.pka` offline tools (`pip install -e ".[offline]"`) |
-| `pytest` | 8.0+ | Optional, dev extra only (`pip install -e ".[dev]"`) |
+| `pytest` | 9.1.1+ | Optional, dev extra only (`pip install -e ".[dev]"`) |
 
-Declared in `pyproject.toml`: `requires-python = ">=3.11"`, `mcp[cli]>=1.0.0`, `pydantic>=2.0.0`. There is **no lockfile** - those are the only floors. Versions the 369-test suite was last verified against (2026-08-01): Python 3.14.6, `mcp` 1.27.2, `pydantic` 2.13.4, `pytest` 9.0.3, `twofish` 0.3.0, `uvicorn` 0.49.0.
+See `pyproject.toml` for the supported Python and dependency ranges. The MCP 2.x SDK handles protocol discovery for stdio clients. The HTTP transport remains stateless on loopback.
 
 `pip install -e .` also installs a console script `pt-mcp`, equivalent to `python -m packet_tracer_mcp` (add `--stdio` for stdio transport).
 
@@ -1169,7 +1169,7 @@ Declared in `pyproject.toml`: `requires-python = ">=3.11"`, `mcp[cli]>=1.0.0`, `
 | Setting | Value | Where it is defined |
 |---------|-------|---------------------|
 | MCP transport | `streamable-http` unless `--stdio` is passed | `server.py` -> `main()` |
-| MCP bind host | `127.0.0.1` (localhost only) | `server.py` -> `FastMCP(host=...)` |
+| MCP bind host | `127.0.0.1` (localhost only) | `server.py` -> `mcp.run(host=...)` |
 | MCP port | `39000` (endpoint `http://127.0.0.1:39000/mcp`) | `server.py` -> `TRANSPORT_PORT` |
 | PT bridge port | `54321` | `live_bridge.py` -> `PTCommandBridge.__init__(port=54321)` |
 | PTBuilder poll interval | 500 ms | bootstrap `setInterval(..., 500)` / `V3-MCP-BUILDER.pts` |
